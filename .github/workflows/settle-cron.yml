@@ -1,0 +1,18 @@
+name: Settle Sports Bets
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call settle function
+        run: |
+          curl -X POST \
+            https://fzgrujbfonvdqtqpmilk.supabase.co/functions/v1/settle-sports-bets \
+            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ6Z3J1amJmb252ZHF0cXBtaWxrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNDM3NDIsImV4cCI6MjA5MzkxOTc0Mn0.Yq4i23RBAkhkQ1kTLdioMrDZ5_kQxoTsCmlsJKx9FTk" \
+            -H "Content-Type: application/json" \
+            -d '{}'
